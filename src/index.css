@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --bg-canvas: #050706;
+  --bg-surface: #0d1310;
+  --bg-surface-elevated: #121a16;
+  --bg-surface-hover: #17211c;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-emerald: rgba(34, 197, 94, 0.22);
+  --accent-primary: #10b981;
+  --accent-bright: #22c55e;
+  --accent-neon: #4ade80;
+  --risk-medium: #f59e0b;
+  --risk-high: #ef4444;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes beratAuroraDriftA {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes beratAuroraDriftB {
+  0% {
+    transform: translate3d(6%, 4%, 0) scale(1.06);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(0.96);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(6%, 4%, 0) scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+@keyframes beratGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Dark emerald glass-anthracite surfaces for crisp legibility over animated backdrop */
+.taktik-surface {
+  background: linear-gradient(180deg, rgba(13, 21, 18, 0.90) 0%, rgba(8, 13, 11, 0.93) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 10px 32px -18px rgba(0, 0, 0, 0.9);
+}
+
+.taktik-surface-accent {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.20) 0%, rgba(10, 17, 15, 0.93) 68%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  box-shadow: 0 12px 34px -18px rgba(16, 185, 129, 0.35);
+}
+
+.taktik-ambient-bg {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: #040608;
+  background-image: linear-gradient(130deg, #040709 0%, #05110e 35%, #070b14 68%, #040908 100%);
+  background-size: 200% 200%;
+  animation: beratGradientShift 22s ease-in-out infinite;
+}
+
+.taktik-ambient-bg::before,
+.taktik-ambient-bg::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(72px);
+  will-change: transform, opacity;
+}
+
+.taktik-ambient-bg::before {
+  background:
+    radial-gradient(circle 42vmax at 18% 18%, rgba(16, 185, 129, 0.24), transparent 65%),
+    radial-gradient(circle 38vmax at 82% 24%, rgba(6, 182, 212, 0.19), transparent 64%);
+  animation: beratAuroraDriftA 18s ease-in-out infinite;
+}
+
+.taktik-ambient-bg::after {
+  background:
+    radial-gradient(circle 40vmax at 76% 80%, rgba(99, 102, 241, 0.20), transparent 64%),
+    radial-gradient(circle 34vmax at 22% 82%, rgba(20, 184, 166, 0.17), transparent 65%),
+    radial-gradient(circle 28vmax at 52% 48%, rgba(236, 72, 153, 0.08), transparent 62%);
+  animation: beratAuroraDriftB 24s ease-in-out infinite;
+}
+
+.berat-phone-inner-bg {
+  background-color: #050809;
+  background-image:
+    radial-gradient(circle 260px at 15% 8%, rgba(16, 185, 129, 0.20), transparent 70%),
+    radial-gradient(circle 240px at 88% 22%, rgba(6, 182, 212, 0.15), transparent 70%),
+    radial-gradient(circle 260px at 70% 88%, rgba(99, 102, 241, 0.14), transparent 72%);
+  background-size: 160% 160%;
+  animation: beratGradientShift 20s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taktik-ambient-bg,
+  .taktik-ambient-bg::before,
+  .taktik-ambient-bg::after,
+  .berat-phone-inner-bg {
+    animation: none;
+  }
+}
+
+/* Force clean mobile layout inside the simulated Telefon frame on desktop */
+.phone-preview-body .sm\:grid-cols-2,
+.phone-preview-body .md\:grid-cols-2,
+.phone-preview-body .lg\:grid-cols-2,
+.phone-preview-body .lg\:grid-cols-3,
+.phone-preview-body .xl\:grid-cols-3,
+.phone-preview-body .xl\:grid-cols-4,
+.phone-preview-body .md\:grid-cols-12,
+.phone-preview-body .lg\:grid-cols-12 {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.phone-preview-body .sm\:grid-cols-6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.phone-preview-body .sm\:grid-cols-5 {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.phone-preview-body .lg\:col-span-8,
+.phone-preview-body .lg\:col-span-7,
+.phone-preview-body .lg\:col-span-5,
+.phone-preview-body .lg\:col-span-4,
+.phone-preview-body .md\:col-span-6 {
+  grid-column: span 1 / span 1 !important;
+}
+
+.phone-preview-body .sm\:flex-row {
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+.phone-preview-body h1 {
+  font-size: 1.55rem !important;
+  line-height: 1.2 !important;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.25rem, env(safe-area-inset-top));
+}
+
+/* Custom sleek scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070a08;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2e26;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f4a3c;
+}

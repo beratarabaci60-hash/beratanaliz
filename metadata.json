@@ -1,0 +1,6 @@
+{
+  "name": "TaktikAnaliz",
+  "description": "Canlı futbol skorları, 20 lig puan durumu, gerçek Poisson istatistiksel tahmin motoru, Toto stratejileri ve Türkçe analiz asistanı sunan premium PWA futbol analiz platformu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

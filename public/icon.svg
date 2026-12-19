@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07120c" />
+      <stop offset="100%" stop-color="#040605" />
+    </linearGradient>
+    <linearGradient id="em" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7" />
+      <stop offset="50%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)" />
+  <rect x="20" y="20" width="472" height="472" rx="92" fill="none" stroke="#10b981" stroke-opacity="0.24" stroke-width="4" />
+  <g filter="url(#glow)" fill="none" stroke="url(#em)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 112 H286 C348 112 384 144 384 192 C384 228 362 248 334 256 C370 266 394 292 394 332 C394 380 356 408 292 408 H150 Z" stroke-width="26" />
+    <path d="M196 154 H278 C318 154 336 170 336 196 C336 222 316 236 278 236 H204" stroke-width="14" stroke-opacity="0.88" />
+    <path d="M196 278 H282 C324 278 346 296 346 326 C346 356 324 368 282 368 H196 Z" stroke-width="14" stroke-opacity="0.88" />
+  </g>
+  <g transform="translate(248, 256)">
+    <circle r="30" fill="#050b08" stroke="#34d399" stroke-width="4" />
+    <polygon points="0,-13 11,-6 11,6 0,13 -11,6 -11,-6" fill="url(#em)" />
+    <g stroke="#34d399" stroke-width="2.5" opacity="0.85">
+      <line x1="0" y1="-13" x2="0" y2="-28" />
+      <line x1="11" y1="-6" x2="24" y2="-14" />
+      <line x1="11" y1="6" x2="24" y2="14" />
+      <line x1="0" y1="13" x2="0" y2="28" />
+      <line x1="-11" y1="6" x2="-24" y2="14" />
+      <line x1="-11" y1="-6" x2="-24" y2="-14" />
+    </g>
+  </g>
+</svg>
